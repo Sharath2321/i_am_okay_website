@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Everything Will Be Okay ✨</title>
+    <!-- Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand for a cute, friendly, rounded aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base typography and animated soft pink gradient background */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec 0%, #ffb6c1 35%, #ffc1d3 70%, #ffd6e0 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        h1, h2, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism card design */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 
+                0 20px 45px rgba(219, 39, 119, 0.14),
+                0 6px 16px rgba(244, 63, 94, 0.08),
+                inset 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Background floating hearts animation */
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.75;
+            }
+            50% {
+                transform: translateY(-55vh) translateX(20px) rotate(12deg) scale(1.05);
+            }
+            90% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(-15px) rotate(-10deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle pulsing heart icon */
+        .pulse-heart {
+            animation: heartbeat 1.6s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.14); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Primary button glowing hover effect */
+        .btn-okay {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-okay:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 14px 30px rgba(225, 29, 72, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-okay:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Runaway button smooth movement transition */
+        .btn-not-okay {
+            background: rgba(255, 255, 255, 0.92);
+            color: #be123c;
+            border: 2px solid #fda4af;
+            box-shadow: 0 6px 16px rgba(190, 18, 60, 0.12);
+            max-width: calc(100vw - 32px);
+            transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.18s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-not-okay:hover {
+            background: #fff1f2;
+        }
+
+        /* Screen transition animations */
+        .screen {
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .screen-hidden {
+            opacity: 0;
+            transform: scale(0.94) translateY(16px);
+            pointer-events: none;
+        }
+
+        .screen-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Confetti / heart burst particle */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: burstOut var(--duration, 1.2s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* 3D Flip Card styles */
+        .flip-card-container {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 360px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 640px) {
+            .flip-card-container {
+                max-width: 420px;
+            }
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 600 / 420;
+            min-height: 245px;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+        }
+
+        .flip-card-inner.show-shayari {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: opacity 0.28s ease;
+        }
+
+        .flip-card-front {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .flip-card-inner.show-shayari .flip-card-front {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(255, 241, 245, 0.92) 0%, rgba(255, 218, 232, 0.92) 55%, rgba(255, 200, 221, 0.92) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flip-card-inner.show-shayari .flip-card-back {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="relative min-h-[100dvh] w-full flex items-center justify-center px-4 py-6 sm:p-6">
+
+    <!-- Background floating hearts container -->
+    <div id="heartsContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
+
+    <!-- MAIN SCREEN (Initial View) -->
+    <main id="mainScreen" class="screen screen-visible relative z-10 w-full max-w-md mx-auto">
+        <div class="glass-card rounded-[2rem] p-7 sm:p-10 text-center flex flex-col items-center">
+            
+            <!-- Cute pulsing heart header illustration -->
+            <div class="pulse-heart mb-5 inline-flex items-center justify-center w-20 h-20 rounded-full bg-rose-100/80 shadow-inner border border-white">
+                <svg class="w-11 h-11 text-rose-500 drop-shadow-sm" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 56C32 56 8 40.5 8 22.5C8 14.5 14.2 8.5 21.8 8.5C26.4 8.5 30.2 10.8 32 14.2C33.8 10.8 37.6 8.5 42.2 8.5C49.8 8.5 56 14.5 56 22.5C56 40.5 32 56 32 56Z"/>
+                    <!-- Cute tiny sparkles -->
+                    <circle cx="22" cy="21" r="2.6" fill="white" fill-opacity="0.75"/>
+                </svg>
+            </div>
+
+            <!-- Sweet heartfelt message -->
+            <h1 class="font-display text-2xl sm:text-4xl font-bold text-rose-600 tracking-tight leading-tight mb-3">
+                Hey, it's going to be okay!
+            </h1>
+            <p class="text-rose-900/80 text-sm sm:text-lg font-medium leading-relaxed mb-7 sm:mb-8 px-1">
+                Sending you a little sunshine and a big warm hug. Feeling any better yet?
+            </p>
+
+            <!-- Action Buttons Container -->
+            <div id="buttonGroup" class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 min-h-[54px]">
+                <!-- Primary Button: I am okay -->
+                <button 
+                    id="okayBtn"
+                    type="button"
+                    class="btn-okay w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full text-white font-display font-semibold text-base sm:text-lg cursor-pointer select-none whitespace-nowrap"
+                >
+                    I am okay &#10084;&#65039;
+                </button>
+
+                <!-- Secondary Runaway Button: I am not okay -->
+                <button 
+                    id="notOkayBtn"
+                    type="button"
+                    class="btn-not-okay w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full font-display font-semibold text-base sm:text-lg cursor-pointer select-none whitespace-nowrap z-40"
+                >
+                    I am not okay
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- CELEBRATION SCREEN (Second View after clicking 'I am okay') -->
+    <section id="celebrationScreen" class="screen screen-hidden fixed inset-0 z-20 flex items-center justify-center px-4 py-6 sm:p-6 overflow-y-auto">
+        <div class="glass-card rounded-[2rem] p-5 sm:p-8 text-center w-full max-w-lg mx-auto flex flex-col items-center">
+            
+            <!-- 3D Flippable Card Container -->
+            <div class="flip-card-container w-full max-w-[360px] sm:max-w-[420px] mb-5">
+                <div id="flipCardInner" class="flip-card-inner">
+                    
+                    <!-- Front Face: Custom High-Resolution Inline SVG Card Image -->
+                    <div class="flip-card-face flip-card-front shadow-lg border-2 border-white bg-rose-50">
+                        <svg viewBox="0 0 600 420" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You are the best and you are the cutest">
+                            <defs>
+                                <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fff0f5"/>
+                                    <stop offset="50%" stop-color="#ffd1e1"/>
+                                    <stop offset="100%" stop-color="#ffb8d1"/>
+                                </linearGradient>
+                                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff6b93"/>
+                                    <stop offset="100%" stop-color="#e11d48"/>
+                                </linearGradient>
+                                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#fda4af"/>
+                                    <stop offset="50%" stop-color="#fb7185"/>
+                                    <stop offset="100%" stop-color="#fda4af"/>
+                                </linearGradient>
+                                <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#be123c" flood-opacity="0.16"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Card Background -->
+                            <rect width="600" height="420" rx="28" fill="url(#cardBg)"/>
+                            
+                            <!-- Soft decorative inner border -->
+                            <rect x="18" y="18" width="564" height="384" rx="22" fill="none" stroke="white" stroke-width="3" stroke-dasharray="10 8" stroke-opacity="0.85"/>
+
+                            <!-- Decorative clouds/blobs -->
+                            <circle cx="90" cy="350" r="65" fill="white" fill-opacity="0.35"/>
+                            <circle cx="520" cy="80" r="55" fill="white" fill-opacity="0.35"/>
+                            <circle cx="500" cy="360" r="45" fill="white" fill-opacity="0.3"/>
+
+                            <!-- Sparkles / Stars -->
+                            <g fill="#ffffff">
+                                <path d="M98 78 L103 91 L116 96 L103 101 L98 114 L93 101 L80 96 L93 91 Z" opacity="0.95"/>
+                                <path d="M495 155 L499 165 L509 169 L499 173 L495 183 L491 173 L481 169 L491 165 Z" opacity="0.9"/>
+                                <path d="M130 225 L133 233 L141 236 L133 239 L130 247 L127 239 L119 236 L127 233 Z" opacity="0.85"/>
+                                <path d="M455 72 L458 80 L466 83 L458 86 L455 94 L452 86 L444 83 L452 80 Z" opacity="0.85"/>
+                            </g>
+
+                            <!-- Golden accent stars -->
+                            <g fill="#fbbf24">
+                                <path d="M168 88 L171 96 L179 99 L171 102 L168 110 L165 102 L157 99 L165 96 Z"/>
+                                <path d="M428 112 L431 119 L438 122 L431 125 L428 132 L425 125 L418 122 L425 119 Z"/>
+                                <path d="M518 282 L521 289 L528 292 L521 295 L518 302 L515 295 L508 292 L515 289 Z"/>
+                                <path d="M78 295 L81 302 L88 305 L81 308 L78 315 L75 308 L68 305 L75 302 Z"/>
+                            </g>
+
+                            <!-- Little floating hearts around the main character -->
+                            <path d="M192 145 C192 135 178 131 174 142 C170 131 156 135 156 145 C156 158 174 168 174 168 C174 168 192 158 192 145Z" fill="#fb7185" opacity="0.85" transform="rotate(-14 174 150)"/>
+                            <path d="M446 168 C446 159 434 156 430 165 C426 156 414 159 414 168 C414 179 430 188 430 188 C430 188 446 179 446 168Z" fill="#f43f5e" opacity="0.8" transform="rotate(15 430 172)"/>
+
+                            <!-- Main Adorable Smiling Heart Character -->
+                            <g filter="url(#softShadow)">
+                                <path d="M300 228 C300 228 214 174 214 114 C214 82 238 58 268 58 C286 58 295 69 300 79 C305 69 314 58 332 58 C362 58 386 82 386 114 C386 174 300 228 300 228 Z" fill="url(#heartGrad)"/>
+                            </g>
+
+                            <!-- Glossy highlight on heart -->
+                            <ellipse cx="254" cy="96" rx="18" ry="10" transform="rotate(-32 254 96)" fill="white" fill-opacity="0.38"/>
+
+                            <!-- Cute Kawaii Face on the Heart -->
+                            <!-- Left Eye -->
+                            <circle cx="272" cy="128" r="9" fill="#4c0519"/>
+                            <circle cx="269" cy="125" r="3.2" fill="white"/>
+                            <!-- Right Eye -->
+                            <circle cx="328" cy="128" r="9" fill="#4c0519"/>
+                            <circle cx="325" cy="125" r="3.2" fill="white"/>
+                            <!-- Rosy Cheeks -->
+                            <ellipse cx="253" cy="144" rx="12" ry="7" fill="#fda4af" fill-opacity="0.9"/>
+                            <ellipse cx="347" cy="144" rx="12" ry="7" fill="#fda4af" fill-opacity="0.9"/>
+                            <!-- Sweet Smile -->
+                            <path d="M286 144 Q300 160 314 144" fill="none" stroke="#4c0519" stroke-width="5" stroke-linecap="round"/>
+
+                            <!-- Decorative Cute Ribbon Banner -->
+                            <g filter="url(#softShadow)">
+                                <!-- Left & Right ribbon tails -->
+                                <path d="M98 278 L148 278 L148 318 L98 318 L116 298 Z" fill="#f43f5e"/>
+                                <path d="M502 278 L452 278 L452 318 L502 318 L484 298 Z" fill="#f43f5e"/>
+                                <!-- Main center ribbon -->
+                                <rect x="128" y="258" width="344" height="58" rx="29" fill="url(#ribbonGrad)" stroke="white" stroke-width="3"/>
+                            </g>
+
+                            <!-- Primary Text: You are the best -->
+                            <text x="300" y="297" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="0.5">
+                                You are the best
+                            </text>
+
+                            <!-- Secondary Text: You are the cutest -->
+                            <text x="300" y="362" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="31" font-weight="700" fill="#be123c" letter-spacing="0.4">
+                                and you are the cutest &#10084;
+                            </text>
+                        </svg>
+                    </div>
+
+                    <!-- Back Face: Frosted-Glass Pink Shayari Quote Card -->
+                    <div class="flip-card-face flip-card-back shadow-lg border-2 border-white flex flex-col items-center justify-center px-4 py-5 sm:p-8 relative">
+                        <div class="absolute inset-2.5 sm:inset-3 rounded-[1.1rem] border-2 border-dashed border-white/85 pointer-events-none"></div>
+                        <span class="absolute top-4 left-5 sm:top-6 sm:left-7 text-rose-400 text-lg sm:text-2xl select-none" aria-hidden="true">&#10024;</span>
+                        <span class="absolute bottom-4 right-5 sm:bottom-6 sm:right-7 text-rose-400 text-lg sm:text-2xl select-none" aria-hidden="true">&#128151;</span>
+                        <p class="font-display text-[11px] sm:text-sm uppercase tracking-widest text-rose-500/90 font-semibold mb-2 sm:mb-3">
+                            A little note for you &#10024;
+                        </p>
+                        <p class="italic text-rose-800/95 text-[13px] sm:text-lg font-semibold leading-snug sm:leading-relaxed relative z-10 px-1 sm:px-2">
+                            &ldquo;Thodi si udaasi hai, chali jayegi,<br>
+                            Ye muskaan teri phir laut aayegi,<br>
+                            Tu bas hausla rakh mere dost,<br>
+                            Har mushkil waqt ke baad, ek khoobsurat subah zaroor aayegi.&rdquo;
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Action Buttons for Flipping / Returning to First Card -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+                <button
+                    id="flipCardBtn"
+                    type="button"
+                    class="btn-okay min-h-[48px] px-6 py-2.5 rounded-full text-white font-display font-semibold text-sm sm:text-base cursor-pointer select-none inline-flex items-center justify-center gap-2"
+                >
+                    <span id="flipCardBtnText">Click here to flip the card</span> &#10024;
+                </button>
+
+                <button
+                    id="firstCardBtn"
+                    type="button"
+                    class="hidden min-h-[48px] px-5 py-2.5 rounded-full bg-white/90 hover:bg-white text-rose-600 border-2 border-rose-200 font-display font-semibold text-sm sm:text-base shadow-sm transition-all duration-200 hover:scale-105 cursor-pointer select-none items-center justify-center gap-1.5"
+                    style="touch-action: manipulation;"
+                >
+                    &larr; First card
+                </button>
+            </div>
+
+            <!-- Brief cheerful note on the celebration screen -->
+            <p class="text-rose-900/85 text-sm sm:text-base font-medium leading-relaxed mb-5 px-2">
+                Yay! Keep shining bright — brighter days are always ahead, and I'm always cheering for you. &#10024;
+            </p>
+
+            <!-- Subtle Back button to replay the interaction -->
+            <button 
+                id="backBtn"
+                type="button"
+                class="min-h-[44px] px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-rose-500 border border-rose-200 font-display font-medium text-sm shadow-sm transition-all duration-200 hover:scale-105 cursor-pointer"
+                style="touch-action: manipulation;"
+            >
+                &larr; Back
+            </button>
+        </div>
+    </section>
+
+    <!-- FINAL MESSAGE SCREEN (Dedicated Page 3 for the Personal Message) -->
+    <section id="finalMessageScreen" class="screen screen-hidden fixed inset-0 z-30 flex items-center justify-center px-4 py-6 sm:p-6 overflow-y-auto">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-9 text-center w-full max-w-lg mx-auto flex flex-col items-center relative">
+            <span class="text-3xl sm:text-4xl mb-2 select-none" aria-hidden="true">&#128151;</span>
+            <p class="font-display text-xs sm:text-sm uppercase tracking-widest text-rose-500 font-semibold mb-4">
+                From my heart &#10024;
+            </p>
+
+            <!-- Dedicated, comfortably spaced message box -->
+            <div class="w-full rounded-[1.5rem] bg-gradient-to-br from-rose-50/95 via-pink-50/95 to-rose-100/90 border-2 border-white shadow-inner p-5 sm:p-7 mb-6">
+                <p class="text-rose-800/95 text-sm sm:text-base font-semibold leading-relaxed text-center">
+                    You are the best person, your smile makes my day so just keep smiling and keep you mood good. Yesterday you went away and it made me so sad, so please be happy bacha.. You are the sweetest and the cutest person i got this year.... Talking to you is like addiction and if i dont then it make me feel restless.... Thanks for being this good and making my day the best.... Thank you baby
+                </p>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <button
+                    id="backToShayariBtn"
+                    type="button"
+                    class="min-h-[46px] px-5 py-2.5 rounded-full bg-white/90 hover:bg-white text-rose-600 border-2 border-rose-200 font-display font-semibold text-sm sm:text-base shadow-sm transition-all duration-200 hover:scale-105 cursor-pointer select-none"
+                    style="touch-action: manipulation;"
+                >
+                    &larr; Back to Shayari
+                </button>
+
+                <button
+                    id="finalFirstCardBtn"
+                    type="button"
+                    class="btn-okay min-h-[46px] px-6 py-2.5 rounded-full text-white font-display font-semibold text-sm sm:text-base cursor-pointer select-none"
+                >
+                    First card &#10024;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const mainScreen = document.getElementById('mainScreen');
+            const celebrationScreen = document.getElementById('celebrationScreen');
+            const finalMessageScreen = document.getElementById('finalMessageScreen');
+            const okayBtn = document.getElementById('okayBtn');
+            const notOkayBtn = document.getElementById('notOkayBtn');
+            const backBtn = document.getElementById('backBtn');
+            const flipCardInner = document.getElementById('flipCardInner');
+            const flipCardBtn = document.getElementById('flipCardBtn');
+            const flipCardBtnText = document.getElementById('flipCardBtnText');
+            const firstCardBtn = document.getElementById('firstCardBtn');
+            const backToShayariBtn = document.getElementById('backToShayariBtn');
+            const finalFirstCardBtn = document.getElementById('finalFirstCardBtn');
+            const heartEmojis = ['💖', '💗', '💕', '💓', '🌸', '✨'];
+            const notOkayMessages = [
+                'Sending a big hug! 🤗',
+                'No sad vibes allowed! 😜',
+                "You've got this! 💪",
+                'Take a deep breath ✨',
+                'Tiny smile? 😊',
+                "Here's a virtual cookie 🍪",
+                "You're stronger than you think!",
+                'Still cheering for you! 📣',
+                'Okay, one more hug!',
+                'Almost smiling? 😄'
+            ];
+            let notOkayMsgIndex = 0;
+            let hasMoved = false;
+            let cardState = 0; // 0: SVG card, 1: Shayari card, 2: Personal message card
+
+            /**
+             * Generates continuous soft floating hearts in the background.
+             */
+            function createFloatingHeart() {
+                if (!heartsContainer) return;
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.fontSize = `${16 + Math.random() * 20}px`;
+                const duration = 6 + Math.random() * 6;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${Math.random() * 1.5}s`;
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, (duration + 2) * 1000);
+            }
+
+            // Seed initial background hearts and continue spawning
+            for (let i = 0; i < 12; i++) {
+                setTimeout(createFloatingHeart, i * 300);
+            }
+            setInterval(createFloatingHeart, 750);
+
+            /**
+             * Triggers a celebratory burst of hearts from the center of the viewport.
+             */
+            function triggerHeartBurst() {
+                const count = 24;
+                const originX = window.innerWidth / 2;
+                const originY = window.innerHeight / 2;
+
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'burst-particle';
+                    p.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const dist = 90 + Math.random() * 160;
+                    const tx = `${Math.cos(angle) * dist}px`;
+                    const ty = `${Math.sin(angle) * dist - 40}px`;
+                    const rot = `${(Math.random() - 0.5) * 180}deg`;
+
+                    p.style.left = `${originX}px`;
+                    p.style.top = `${originY}px`;
+                    p.style.fontSize = `${18 + Math.random() * 16}px`;
+                    p.style.setProperty('--tx', tx);
+                    p.style.setProperty('--ty', ty);
+                    p.style.setProperty('--rot', rot);
+                    p.style.setProperty('--duration', `${0.9 + Math.random() * 0.5}s`);
+
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 1600);
+                }
+            }
+
+            /**
+             * Returns the safe visible viewport boundaries accounting for mobile visualViewport.
+             */
+            function getSafeViewportBounds() {
+                const padding = 16;
+                const vv = window.visualViewport;
+                const vw = vv ? vv.width : Math.min(document.documentElement.clientWidth || window.innerWidth, window.innerWidth);
+                const vh = vv ? vv.height : Math.min(document.documentElement.clientHeight || window.innerHeight, window.innerHeight);
+                const offsetX = vv ? vv.offsetLeft : 0;
+                const offsetY = vv ? vv.offsetTop : 0;
+
+                return {
+                    minX: offsetX + padding,
+                    minY: offsetY + padding,
+                    maxX: offsetX + vw - padding,
+                    maxY: offsetY + vh - padding
+                };
+            }
+
+            /**
+             * Clamps the runaway button strictly inside the current visible viewport.
+             */
+            function clampNotOkayButtonPosition() {
+                if (!hasMoved || !notOkayBtn) return;
+
+                const bounds = getSafeViewportBounds();
+                const rect = notOkayBtn.getBoundingClientRect();
+                const btnW = Math.ceil(rect.width);
+                const btnH = Math.ceil(rect.height);
+
+                const currentLeft = parseFloat(notOkayBtn.style.left) || rect.left;
+                const currentTop = parseFloat(notOkayBtn.style.top) || rect.top;
+
+                const maxLeft = Math.max(bounds.minX, bounds.maxX - btnW);
+                const maxTop = Math.max(bounds.minY, bounds.maxY - btnH);
+
+                const clampedLeft = Math.min(Math.max(currentLeft, bounds.minX), maxLeft);
+                const clampedTop = Math.min(Math.max(currentTop, bounds.minY), maxTop);
+
+                notOkayBtn.style.left = `${clampedLeft}px`;
+                notOkayBtn.style.top = `${clampedTop}px`;
+                notOkayBtn.style.visibility = 'visible';
+                notOkayBtn.style.opacity = '1';
+                notOkayBtn.style.zIndex = '50';
+            }
+
+            /**
+             * Updates the runaway button text and moves it to a random spot strictly inside the viewport.
+             */
+            function moveNotOkayButton() {
+                if (!hasMoved) {
+                    const rect = notOkayBtn.getBoundingClientRect();
+                    notOkayBtn.style.position = 'fixed';
+                    notOkayBtn.style.width = 'auto';
+                    notOkayBtn.style.margin = '0';
+                    notOkayBtn.style.left = `${rect.left}px`;
+                    notOkayBtn.style.top = `${rect.top}px`;
+                    notOkayBtn.style.zIndex = '50';
+                    hasMoved = true;
+                }
+
+                // Cycle through playful cheer-up messages
+                notOkayBtn.textContent = notOkayMessages[notOkayMsgIndex % notOkayMessages.length];
+                notOkayMsgIndex++;
+
+                // Measure new button dimensions after text change
+                const rect = notOkayBtn.getBoundingClientRect();
+                const btnW = Math.ceil(rect.width);
+                const btnH = Math.ceil(rect.height);
+                const bounds = getSafeViewportBounds();
+
+                const maxLeft = Math.max(bounds.minX, bounds.maxX - btnW);
+                const maxTop = Math.max(bounds.minY, bounds.maxY - btnH);
+
+                const nextLeft = bounds.minX + Math.random() * Math.max(0, maxLeft - bounds.minX);
+                const nextTop = bounds.minY + Math.random() * Math.max(0, maxTop - bounds.minY);
+
+                notOkayBtn.style.left = `${Math.round(nextLeft)}px`;
+                notOkayBtn.style.top = `${Math.round(nextTop)}px`;
+                notOkayBtn.style.visibility = 'visible';
+                notOkayBtn.style.opacity = '1';
+                notOkayBtn.style.pointerEvents = 'auto';
+            }
+
+            // Primary "I am okay" button click -> Heart burst & Celebration view
+            okayBtn.addEventListener('click', () => {
+                triggerHeartBurst();
+                mainScreen.classList.remove('screen-visible');
+                mainScreen.classList.add('screen-hidden');
+
+                // Hide runaway button while on celebration screens
+                notOkayBtn.style.visibility = 'hidden';
+                notOkayBtn.style.opacity = '0';
+                notOkayBtn.style.pointerEvents = 'none';
+
+                setTimeout(() => {
+                    applyCardState(0);
+                }, 220);
+            });
+
+            // Secondary "I am not okay" button click -> Move & change text only
+            notOkayBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                moveNotOkayButton();
+            });
+
+            /**
+             * Updates the celebration view between:
+             * 0: SVG card, 1: Shayari card, 2: Dedicated Final Message page.
+             */
+            function applyCardState(state) {
+                cardState = state;
+
+                if (cardState === 0) {
+                    finalMessageScreen.classList.remove('screen-visible');
+                    finalMessageScreen.classList.add('screen-hidden');
+                    celebrationScreen.classList.remove('screen-hidden');
+                    celebrationScreen.classList.add('screen-visible');
+
+                    flipCardInner.classList.remove('show-shayari');
+                    flipCardBtnText.textContent = 'Click here to flip the card';
+                    firstCardBtn.classList.add('hidden');
+                    firstCardBtn.classList.remove('inline-flex');
+                } else if (cardState === 1) {
+                    finalMessageScreen.classList.remove('screen-visible');
+                    finalMessageScreen.classList.add('screen-hidden');
+                    celebrationScreen.classList.remove('screen-hidden');
+                    celebrationScreen.classList.add('screen-visible');
+
+                    flipCardInner.classList.add('show-shayari');
+                    flipCardBtnText.textContent = 'Click here to flip to see more';
+                    firstCardBtn.classList.remove('hidden');
+                    firstCardBtn.classList.add('inline-flex');
+                } else {
+                    celebrationScreen.classList.remove('screen-visible');
+                    celebrationScreen.classList.add('screen-hidden');
+
+                    setTimeout(() => {
+                        finalMessageScreen.classList.remove('screen-hidden');
+                        finalMessageScreen.classList.add('screen-visible');
+                    }, 180);
+                }
+            }
+
+            /**
+             * Advances through SVG Card -> Shayari Card -> Dedicated Final Message Page.
+             */
+            flipCardBtn.addEventListener('click', () => {
+                if (cardState === 0) {
+                    applyCardState(1);
+                } else if (cardState === 1) {
+                    applyCardState(2);
+                }
+            });
+
+            /**
+             * Jumps directly back to the first (SVG) card from any later card/page.
+             */
+            firstCardBtn.addEventListener('click', () => {
+                applyCardState(0);
+            });
+
+            /**
+             * Navigates from the Final Message page back to the Shayari card.
+             */
+            backToShayariBtn.addEventListener('click', () => {
+                applyCardState(1);
+            });
+
+            /**
+             * Navigates from the Final Message page directly back to the first (SVG) card.
+             */
+            finalFirstCardBtn.addEventListener('click', () => {
+                applyCardState(0);
+            });
+
+            /**
+             * Resets back to the initial view so the user can replay the interaction.
+             */
+            backBtn.addEventListener('click', () => {
+                celebrationScreen.classList.remove('screen-visible');
+                celebrationScreen.classList.add('screen-hidden');
+                finalMessageScreen.classList.remove('screen-visible');
+                finalMessageScreen.classList.add('screen-hidden');
+
+                // Reset the flip card back to State 0 (SVG card)
+                cardState = 0;
+                flipCardInner.classList.remove('show-shayari');
+                flipCardBtnText.textContent = 'Click here to flip the card';
+                firstCardBtn.classList.add('hidden');
+                firstCardBtn.classList.remove('inline-flex');
+
+                // Reset the "I am not okay" button back into its original position and text
+                hasMoved = false;
+                notOkayMsgIndex = 0;
+                notOkayBtn.textContent = 'I am not okay';
+                notOkayBtn.style.position = '';
+                notOkayBtn.style.left = '';
+                notOkayBtn.style.top = '';
+                notOkayBtn.style.width = '';
+                notOkayBtn.style.margin = '';
+                notOkayBtn.style.zIndex = '';
+                notOkayBtn.style.visibility = 'visible';
+                notOkayBtn.style.opacity = '1';
+                notOkayBtn.style.pointerEvents = 'auto';
+
+                setTimeout(() => {
+                    mainScreen.classList.remove('screen-hidden');
+                    mainScreen.classList.add('screen-visible');
+                }, 220);
+            });
+
+            /**
+             * Keeps the runaway button strictly inside the viewport on resize, visual viewport changes, or orientation change.
+             */
+            window.addEventListener('resize', clampNotOkayButtonPosition);
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', clampNotOkayButtonPosition);
+            }
+            window.addEventListener('orientationchange', () => {
+                setTimeout(clampNotOkayButtonPosition, 120);
+            });
+        })();
+    </script>
+</body>
+</html>
